@@ -1,0 +1,83 @@
+1. O que é o MongoDB e para que ele é utilizado?
+ - O MongoDB é um sistema de gerenciamento de banco de dados nao relacional de código aberto e orientado a documentos. Ou seja, utilizad de documentos flexiveis em vez de tabelas e linhas como nos tradicionais bancos de dados relacionais.
+ E é utilizado para armazenar e gerenciar dados em aplicações.
+
+2. Explique o que é um banco de dados NoSQL e cite uma vantagem em relação aos bancos relacionais.
+- São banco de dados que armazenam os dados em um formato mais flexivel e diferente dos modelos tradicionais que seguem o esquema de linhas e colunas.
+Dentre suas inúmeras vantagens pode-se citar sua flexibilidade, pois acaba por permitir um desenvolvimento mais rápido e interativo.
+
+3. Qual a diferença entre uma coleção e um documento no MongoDB?
+- O documento é a unidade fundamental de dados no MongoDB, é um registro que armazena dados, semelhante a uma linha no banco de dados tradicional. Enquanto que a coleção é o agrupamento destes docoumentos, parecido com uma tabela no banco de dados tradicional.
+
+
+4. O que acontece se você tentar inserir um documento em uma coleção que ainda não existe?
+- Caso você tente fazer essa inserção de um documento em uma coleção que não exista o MongoDB irá criar automaticamente a coleção e em seguida inserir o documento
+
+5. Explique a finalidade do campo `_id` em um documento do MongoDB.
+- O campo _id é o identificador único de cada documento em uma coleção do MongoDB. E tem como função garantir que cada um dos documentos dentro de uma coleção possam ser identificados de maneira exclusiva.
+
+6. Crie um novo banco de dados chamado 'escola'.
+- use escola
+
+7. Crie uma coleção chamada 'professores' sem inserir nenhum documento.
+- db.createCollection('professores')
+
+8. Insira um documento na coleção 'professores' com os seguintes dados:
+
+- nome: "Maria Silva"
+
+- email: "maria.silva@escola.com"
+
+- telefone: "(11) 99999-8888"
+
+- dataNascimento: Date("1980-04-15")
+
+- salario: 4500.00
+
+- titulacao: "Mestre"
+
+- db.professores.insertOne(
+    {
+        nome: 'Maria Silva',
+        email: 'maria.silva@escola.com',
+        telefone: '(11) 99999-8888',
+        dataNascimento: Date('1980-04-15'),
+        salario: 4500.00,
+        titulacao: 'Mestre'
+    }
+)
+
+
+9. Insira mais dois documentos na coleção 'professores', com dados fictícios.
+
+- db.professores.insertOne(
+  {
+    nome: 'João Oliveira',
+    email: 'joao.oliveira@escola.com',
+    telefone: '(21) 98765-4321',
+    dataNascimento: Date('1975-08-20'),
+    salario: 5200.00,
+    titulacao: 'Doutor'
+  }
+)
+
+- db.professores.insertOne(
+  {
+    nome: 'Ana Santos',
+    email: 'ana.santos@escola.com',
+    telefone: '(31) 91234-5678',
+    dataNascimento: Date('1990-11-30'),
+    salario: 3800.00,
+    titulacao: 'Especialista'
+  }
+)
+
+
+10. Liste todos os bancos de dados disponíveis no MongoDB.
+- show dbs
+
+11. Liste todas as coleções do banco de dados 'escola'.
+- show collections
+
+12. Liste todos os documentos da coleção 'professores'.
+- db.professores.find()
